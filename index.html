@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conexxao – Key Visual Março 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── PALETTE ─────────────────────────────────────── */
+  :root {
+    --mist:    #AACFDF;
+    --orange:  #F24E24;
+    --navy:    #0B2639;
+    --cream:   #F5F0EB;
+    --white:   #FFFFFF;
+    --dark:    #091E2E;
+    --mid:     #1B4060;
+    --mist20:  rgba(170,207,223,0.18);
+    --mist40:  rgba(170,207,223,0.40);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0A1C2B;
+    font-family: 'Barlow', sans-serif;
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  /* ── PAGE HEADER ─────────────────────────────────── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .page-header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .page-header h1 span { color: var(--mist); }
+  .page-header .sub {
+    margin-top: 12px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+  }
+
+  /* ── PALETTE STRIP ───────────────────────────────── */
+  .palette-strip {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-box {
+    width: 52px; height: 52px;
+    border-radius: 4px;
+  }
+  .swatch-hex {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* ── GRID ────────────────────────────────────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD BASE ───────────────────────────────────── */
+  .card {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: scale(1.02);
+    z-index: 10;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+
+  /* Fake Instagram top bar */
+  .insta-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    z-index: 20;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 100%);
+  }
+  .insta-url {
+    font-size: 8px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.5px;
+  }
+  .insta-icons {
+    display: flex; gap: 5px;
+    font-size: 9px; color: rgba(255,255,255,0.7);
+  }
+
+  /* Bottom logo bar */
+  .logo-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    z-index: 20;
+  }
+  .logo-bar .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .logo-bar .social {
+    font-size: 7.5px;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  /* ── CTA BUTTON ──────────────────────────────────── */
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+  }
+  .cta-btn.outline {
+    background: transparent;
+    border: 1.5px solid var(--white);
+    color: var(--white);
+  }
+  .cta-btn.dark {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* ── TAG PILL ─────────────────────────────────────── */
+  .tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: var(--orange);
+    color: white;
+    margin-bottom: 6px;
+  }
+  .tag.mist { background: var(--mist); color: var(--navy); }
+  .tag.navy { background: var(--navy); color: var(--white); }
+  .tag.outline { background: transparent; border: 1px solid var(--white); color: white; }
+
+  /* ── PHOTO OVERLAYS ──────────────────────────────── */
+  .photo-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+  .overlay-dark {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(11,38,57,0.2) 0%, rgba(11,38,57,0.85) 100%);
+  }
+  .overlay-navy {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,38,57,0.6) 0%, rgba(9,30,46,0.95) 100%);
+  }
+
+  /* ── GEOMETRIC ACCENTS ───────────────────────────── */
+  .geo-corner {
+    position: absolute;
+    width: 80px; height: 80px;
+    border: 3px solid var(--orange);
+    opacity: 0.6;
+  }
+  .geo-line {
+    position: absolute;
+    background: var(--orange);
+    opacity: 0.8;
+  }
+
+  /* ── CARD 1 – CAPA / HERO ────────────────────────── */
+  .card-1 {
+    background: var(--navy);
+  }
+  .card-1 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80');
+    opacity: 0.55;
+  }
+  .card-1 .content {
+    position: absolute;
+    inset: 0;
+    padding: 36px 18px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .card-1 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .card-1 h2 em {
+    color: var(--orange);
+    font-style: normal;
+    display: block;
+  }
+  .card-1 p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+    max-width: 90%;
+  }
+  .card-1 .logo-bar { background: linear-gradient(to top, rgba(11,38,57,0.9), transparent); }
+  .card-1 .logo-bar .brand { color: var(--white); }
+
+  /* orange bar accent top-right */
+  .card-1::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 5px; height: 100%;
+    background: var(--orange);
+  }
+
+  /* ── CARD 2 – ORANGE FULL ────────────────────────── */
+  .card-2 {
+    background: var(--orange);
+  }
+  .card-2 .content {
+    position: absolute; inset: 0;
+    padding: 36px 18px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .card-2::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -20px;
+    width: 130px; height: 130px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+  }
+  .card-2 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 4.5vw, 34px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-2 p {
+    font-size: 10px; line-height: 1.55;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 14px;
+  }
+  .card-2 .logo-bar { background: rgba(0,0,0,0.15); }
+  .card-2 .logo-bar .brand { color: var(--white); }
+  .card-2 .logo-bar .social { color: rgba(255,255,255,0.7); }
+
+  /* ── CARD 3 – PHOTO + SPLIT BLOCKS ──────────────── */
+  .card-3 {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .card-3 .photo-bg { grid-column: 1; grid-row: 1 / 3; background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80'); }
+  .card-3 .block-top {
+    background: var(--orange);
+    padding: 12px 12px;
+    display: flex; align-items: flex-end;
+  }
+  .card-3 .block-top p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: white; text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .card-3 .block-bottom {
+    background: var(--mist);
+    padding: 12px 12px;
+    display: flex; align-items: flex-end;
+  }
+  .card-3 .block-bottom p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: var(--navy); line-height: 1.2;
+  }
+  .card-3 .insta-bar { grid-column: 1 / 3; }
+  .card-3 .cta-row {
+    position: absolute;
+    bottom: 26px; left: 0; right: 0;
+    display: flex; justify-content: center;
+    padding: 0 8px;
+  }
+
+  /* ── CARD 4 – DARK PHOTO + SOCIAL PROOF ─────────── */
+  .card-4 {
+    background: var(--dark);
+  }
+  .card-4 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80');
+    opacity: 0.4;
+  }
+  .card-4 .content {
+    position: absolute; inset: 0;
+    padding: 32px 18px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-4 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  .card-4 h2 em { color: var(--mist); font-style: normal; }
+  .card-4 p {
+    font-size: 9.5px; line-height: 1.5;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+  }
+  .card-4 .proof {
+    display: flex; align-items: center; gap: 8px; margin-top: auto;
+    padding-bottom: 32px;
+  }
+  .card-4 .avatars {
+    display: flex;
+  }
+  .card-4 .av {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    background: var(--orange);
+    margin-left: -6px;
+    font-size: 8px; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  .card-4 .av:first-child { margin-left: 0; }
+  .card-4 .av-plus { background: var(--mist); color: var(--navy); }
+  .card-4 .proof-txt {
+    font-size: 8.5px; line-height: 1.4;
+    color: rgba(255,255,255,0.8);
+  }
+  .card-4 .proof-txt strong { color: var(--orange); }
+  .card-4 .logo-bar .brand { color: var(--white); }
+  .card-4 .logo-bar .social { color: rgba(255,255,255,0.5); }
+
+  /* ── CARD 5 – MIST BG TEXT CARD ─────────────────── */
+  .card-5 {
+    background: var(--mist);
+  }
+  .card-5::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 200px; height: 200px;
+    background: rgba(11,38,57,0.08);
+    border-radius: 50%;
+  }
+  .card-5 .content {
+    position: absolute; inset: 0;
+    padding: 36px 18px 30px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .card-5 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.0;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-5 h2 em { color: var(--orange); font-style: normal; }
+  .card-5 p { font-size: 10px; line-height: 1.55; color: var(--mid); margin-bottom: 14px; }
+  .card-5 .logo-bar .brand { color: var(--navy); }
+  .card-5 .logo-bar .social { color: rgba(11,38,57,0.5); }
+
+  /* ── CARD 6 – PHOTO + BULLET LIST ───────────────── */
+  .card-6 {
+    background: var(--dark);
+  }
+  .card-6 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80');
+    opacity: 0.35;
+  }
+  .card-6 .content {
+    position: absolute; inset: 0;
+    padding: 32px 16px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-6 .headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(15px, 3.2vw, 22px);
+    font-weight: 800;
+    color: var(--white); text-transform: uppercase;
+    line-height: 1.1; margin-bottom: 12px;
+  }
+  .card-6 .headline em { color: var(--orange); font-style: normal; }
+  .card-6 .bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 5px;
+    margin-bottom: 14px;
+  }
+  .card-6 .bullets li {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.8);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .card-6 .bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--orange);
+    font-size: 9px;
+  }
+  .card-6 .tag-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card-6 .tag-chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 8px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(242,78,36,0.15);
+    border: 1px solid rgba(242,78,36,0.5);
+    color: var(--orange);
+  }
+  .card-6 .logo-bar .brand { color: var(--white); }
+  .card-6 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── CARD 7 – NAVY SOLID TEXT ────────────────────── */
+  .card-7 {
+    background: var(--navy);
+  }
+  .card-7::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 6px;
+    background: var(--orange);
+  }
+  .card-7 .content {
+    position: absolute; inset: 0;
+    padding: 36px 18px 36px 24px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .card-7 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .card-7 h2 em { color: var(--mist); font-style: normal; display: block; }
+  .card-7 p { font-size: 10px; line-height: 1.55; color: rgba(255,255,255,0.65); margin-bottom: 16px; }
+  .card-7 .logo-bar .brand { color: var(--white); }
+  .card-7 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── CARD 8 – PHOTO FULL + OVERLAY TEXT ─────────── */
+  .card-8 {
+    background: var(--dark);
+  }
+  .card-8 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80');
+    opacity: 0.6;
+  }
+  .card-8 .content {
+    position: absolute; inset: 0;
+    padding: 32px 18px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-8 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 3.8vw, 28px);
+    font-weight: 900;
+    color: var(--white); text-transform: uppercase;
+    line-height: 1.05; margin-bottom: 8px;
+  }
+  .card-8 p { font-size: 9.5px; line-height: 1.5; color: rgba(255,255,255,0.75); margin-bottom: 12px; }
+  .card-8 .logo-bar .brand { color: var(--white); }
+  .card-8 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── CARD 9 – FAMILY / CONEXÃO ───────────────────── */
+  .card-9 {
+    background: var(--dark);
+  }
+  .card-9 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80');
+    opacity: 0.45;
+  }
+  .card-9 .content {
+    position: absolute; inset: 0;
+    padding: 32px 16px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+  }
+  .card-9 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 4.2vw, 30px);
+    font-weight: 900; color: var(--white);
+    text-transform: uppercase; line-height: 1.0;
+    margin-bottom: 8px;
+  }
+  .card-9 p { font-size: 9.5px; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 12px; }
+  .card-9 p em { color: var(--mist); font-style: normal; font-weight: 600; }
+  .card-9 .logo-bar .brand { color: var(--white); }
+  .card-9 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── CARD 10 – MIST + PHOTO GRID ─────────────────── */
+  .card-10 {
+    background: var(--mist);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .card-10 .block-a {
+    background: var(--navy);
+    padding: 12px;
+    display: flex; align-items: flex-end;
+  }
+  .card-10 .block-a p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--mist); text-transform: uppercase; line-height: 1.15;
+  }
+  .card-10 .block-b { overflow: hidden; }
+  .card-10 .block-b .photo-bg { background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&q=80'); position: relative; width: 100%; height: 100%; background-size: cover; background-position: center; display: block; }
+  .card-10 .block-c { overflow: hidden; }
+  .card-10 .block-c .photo-bg { background-image: url('https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=400&q=80'); position: relative; width: 100%; height: 100%; background-size: cover; background-position: center; display: block; }
+  .card-10 .block-d {
+    background: var(--orange);
+    padding: 12px;
+    display: flex; align-items: flex-end;
+  }
+  .card-10 .block-d p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--white); text-transform: uppercase; line-height: 1.2;
+  }
+  .card-10 .cta-row {
+    position: absolute;
+    bottom: 26px; left: 0; right: 0;
+    display: flex; justify-content: center;
+  }
+  .card-10 .logo-bar { background: transparent; }
+  .card-10 .logo-bar .brand { color: var(--navy); }
+  .card-10 .logo-bar .social { color: rgba(11,38,57,0.5); }
+
+  /* ── CARD 11 – PHOTO AERIAL ──────────────────────── */
+  .card-11 {
+    background: var(--dark);
+  }
+  .card-11 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1494526585095-c41746248156?w=600&q=80');
+    opacity: 0.5;
+  }
+  .card-11 .content {
+    position: absolute; inset: 0;
+    padding: 32px 16px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-11 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(15px, 3.2vw, 23px);
+    font-weight: 900; color: var(--white);
+    text-transform: uppercase; line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .card-11 h2 em { color: var(--orange); font-style: normal; }
+  .card-11 .bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 5px;
+    margin-bottom: 12px;
+  }
+  .card-11 .bullets li {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.8);
+    padding-left: 14px;
+    position: relative; line-height: 1.4;
+  }
+  .card-11 .bullets li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--orange); font-size: 9px;
+  }
+  .card-11 .logo-bar .brand { color: var(--white); }
+  .card-11 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── CARD 12 – ORANGE PHOTO ──────────────────────── */
+  .card-12 {
+    background: var(--dark);
+  }
+  .card-12 .photo-bg {
+    background-image: url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80');
+    opacity: 0.45;
+  }
+  .card-12::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(to right, var(--mist), var(--orange), var(--navy));
+    z-index: 15;
+  }
+  .card-12 .content {
+    position: absolute; inset: 0;
+    padding: 36px 18px 30px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+  }
+  .card-12 h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 900; color: var(--white);
+    text-transform: uppercase; line-height: 1.0;
+    margin-bottom: 8px;
+  }
+  .card-12 p { font-size: 9.5px; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 14px; }
+  .card-12 .logo-bar .brand { color: var(--white); }
+  .card-12 .logo-bar .social { color: rgba(255,255,255,0.4); }
+
+  /* ── LEGEND SECTION ──────────────────────────────── */
+  .legend {
+    max-width: 1280px;
+    margin: 40px auto 0;
+    padding: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .legend h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .legend-txt {
+    font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.4;
+  }
+  .legend-txt strong {
+    display: block; color: rgba(255,255,255,0.9);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 12px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  /* INSTA BAR ICONS */
+  .ic { display: inline-block; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .legend-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .grid { grid-template-columns: 1fr; }
+    .legend-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="eyebrow">Key Visual · Calendário Editorial</div>
+  <h1>Conexxao <span>Março 2026</span></h1>
+  <div class="sub">12 posts · Identidade Visual Astrix Builders</div>
+</div>
+
+<!-- PALETTE STRIP -->
+<div class="palette-strip">
+  <div class="swatch"><div class="swatch-box" style="background:#AACFDF;"></div><div class="swatch-hex">AACFDF</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#F24E24;"></div><div class="swatch-hex">F24E24</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#0B2639;"></div><div class="swatch-hex">0B2639</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#1B4060;"></div><div class="swatch-hex">1B4060</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#F5F0EB;"></div><div class="swatch-hex">F5F0EB</div></div>
+</div>
+
+<!-- INSTAGRAM GRID -->
+<div class="grid">
+
+  <!-- CARD 1 – HERO (Dia 3 – SEG – Story · Apresentação do Gilson) -->
+  <div class="card card-1">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag">Story · Seg 03</div>
+      <h2>Construímos mais<br>do que casas.<br><em>Criamos histórias.</em></h2>
+      <p>Seu sonho começa com um projeto. E termina com a chave na sua mão.</p>
+      <button class="cta-btn">Saiba mais</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social" style="color:rgba(255,255,255,0.6);">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 2 – ORANGE (Dia 4 – TER – Carrossel · Como sair do aluguel) -->
+  <div class="card card-2">
+    <div class="insta-bar">
+      <span class="insta-url" style="color:rgba(255,255,255,0.8);">conexxao.com.br</span>
+      <span class="insta-icons" style="color:rgba(255,255,255,0.8);">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag navy">Carrossel · Ter 04</div>
+      <h2>A casa perfeita<br>existe.</h2>
+      <p>E ela pode ser construída exatamente como você sempre quis. Descubra como sair do aluguel de vez.</p>
+      <button class="cta-btn dark">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 3 – SPLIT GRID (Dia 5 – QUI – Reels · Bastidores da obra) -->
+  <div class="card card-3">
+    <div class="insta-bar" style="z-index:25; grid-column:1/3; position:absolute;">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="photo-bg"></div>
+    <div class="block-top">
+      <p>Construa com quem entende de compromisso.</p>
+    </div>
+    <div class="block-bottom">
+      <p>Prazo, orçamento e qualidade: aqui, tudo anda junto.</p>
+    </div>
+    <div class="cta-row">
+      <button class="cta-btn">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar" style="background:rgba(11,38,57,0.8); grid-column:1/3; position:absolute; bottom:0; left:0; right:0;">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social" style="color:rgba(255,255,255,0.5);">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 4 – SOCIAL PROOF (Dia 6 – SEX – Feed · Imóvel disponível) -->
+  <div class="card card-4">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag mist" style="margin-top:8px;">Feed · Sex 06</div>
+      <h2>Obra sem<br>dor de cabeça?<br><em>Sim, é possível.</em></h2>
+      <p>Com planejamento e uma equipe certa, tudo flui.</p>
+      <button class="cta-btn">Agende uma reunião</button>
+      <div class="proof">
+        <div class="avatars">
+          <div class="av">G</div>
+          <div class="av" style="background:var(--mid);">M</div>
+          <div class="av" style="background:var(--mist);color:var(--navy);">A</div>
+          <div class="av av-plus">+</div>
+        </div>
+        <div class="proof-txt"><strong>+20 clientes satisfeitos</strong>Entorno Sul e região</div>
+      </div>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 5 – MIST TEXT (Dia 7 – SÁB – Reels · Tour pelo imóvel) -->
+  <div class="card card-5">
+    <div class="insta-bar" style="background:linear-gradient(to bottom, rgba(170,207,223,0.5) 0%, transparent 100%);">
+      <span class="insta-url" style="color:rgba(11,38,57,0.7);">conexxao.com.br</span>
+      <span class="insta-icons" style="color:rgba(11,38,57,0.7);">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag" style="margin-bottom:10px;">Reels · Sáb 07</div>
+      <h2>Não compre<br>pronto. <em>Construa<br>do seu jeito.</em></h2>
+      <p>Personalize cada detalhe e viva em um lar que tem a sua cara.</p>
+      <button class="cta-btn">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 6 – BULLET LIST (Dia 12 – QUI – Reels · Leilão na prática) -->
+  <div class="card card-6">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag mist" style="margin-top:8px;">Reels · Qui 12</div>
+      <p class="headline">Terreno parado<br>não gera valor.<br><em>Transforme em<br>investimento inteligente.</em></p>
+      <ul class="bullets">
+        <li>Deixar parado não valoriza.</li>
+        <li>Vender às pressas pode ser prejuízo.</li>
+        <li>Alugar vazio é desperdício de espaço.</li>
+      </ul>
+      <button class="cta-btn" style="font-size:9px;">Saiba mais na legenda</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 7 – NAVY TEXT (Dia 15 – DOM – Story · Valor cristão) -->
+  <div class="card card-7">
+    <div class="insta-bar" style="background:linear-gradient(to bottom, rgba(0,0,0,0.2), transparent);">
+      <span class="insta-url" style="color:rgba(255,255,255,0.5);">conexxao.com.br</span>
+      <span class="insta-icons" style="color:rgba(255,255,255,0.5);">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag" style="margin-bottom:10px;">Story · Dom 15</div>
+      <h2>Seu projeto<br>começa no<br>papel. <em>A gente<br>transforma<br>em realidade.</em></h2>
+      <p>Na Conexxao trabalhamos com equipe qualificada e entrega fiel ao planejado.</p>
+      <div class="tag-row">
+        <span class="tag-chip">Equipe qualificada</span>
+        <span class="tag-chip">Entrega fiel</span>
+        <span class="tag-chip">Materiais de qualidade</span>
+      </div>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 8 – PHOTO FULL (Dia 16 – SEG – Reels · Antes x Depois) -->
+  <div class="card card-8">
+    <div class="photo-bg"></div>
+    <div class="overlay-navy"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag mist" style="margin-top:8px;">Reels · Seg 16</div>
+      <h2>A primeira obra?<br>A confiança.<br>E com a gente,<br>ela é construída<br>desde o 1º contato.</h2>
+      <p>Acompanhe nosso processo do início ao fim.</p>
+      <button class="cta-btn">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 9 – CONEXÃO PESSOAL (Dia 22 – DOM – Story · Propósito) -->
+  <div class="card card-9">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag" style="margin-bottom:10px;">Story · Dom 22</div>
+      <h2>Mais que<br>construir,<br>cuidamos do<br>seu patrimônio.</h2>
+      <p>Porque sua casa é <em>o maior investimento da sua vida</em>. E merece ser tratada assim.</p>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 10 – PHOTO GRID (Dia 24 – QUA – Carrossel · Processo reforma) -->
+  <div class="card card-10">
+    <div class="insta-bar" style="position:absolute;z-index:30; background:linear-gradient(to bottom, rgba(11,38,57,0.6), transparent);">
+      <span class="insta-url" style="color:rgba(255,255,255,0.8);">conexxao.com.br</span>
+      <span class="insta-icons" style="color:rgba(255,255,255,0.8);">♥ ▷ ⊞</span>
+    </div>
+    <div class="block-a"><p>Construa com quem entende de compromisso.</p></div>
+    <div class="block-b"><div class="photo-bg" style="height:100%;width:100%;display:block;position:relative;background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&q=80');background-size:cover;background-position:center;"></div></div>
+    <div class="block-c"><div class="photo-bg" style="height:100%;width:100%;display:block;position:relative;background-image:url('https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=400&q=80');background-size:cover;background-position:center;"></div></div>
+    <div class="block-d"><p>Prazo, orçamento e qualidade: aqui, tudo anda junto.</p></div>
+    <div class="cta-row">
+      <button class="cta-btn">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 11 – AERIAL + BULLETS (Dia 30 – SEG – Reels · Compilado entregas) -->
+  <div class="card card-11">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag" style="margin-top:8px;">Reels · Seg 30</div>
+      <h2>Terreno parado<br>não gera valor. <em>Transforme<br>seu lote em<br>investimento.</em></h2>
+      <ul class="bullets">
+        <li>Deixar parado não valoriza.</li>
+        <li>Vender às pressas pode ser prejuízo.</li>
+        <li>Alugar vazio é desperdício.</li>
+      </ul>
+      <button class="cta-btn" style="font-size:9px; margin-top:4px;">Saiba mais na legenda</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+  <!-- CARD 12 – ENCERRAMENTO MÊS (Dia 31 – TER – Feed · Conquistas do mês) -->
+  <div class="card card-12">
+    <div class="photo-bg"></div>
+    <div class="overlay-dark"></div>
+    <div class="insta-bar">
+      <span class="insta-url">conexxao.com.br</span>
+      <span class="insta-icons">♥ ▷ ⊞</span>
+    </div>
+    <div class="content">
+      <div class="tag mist">Feed · Ter 31</div>
+      <h2>A casa perfeita<br>existe.</h2>
+      <p>E ela pode ser construída exatamente como você sempre quis. Março foi repleto de conquistas — e abril traz ainda mais.</p>
+      <button class="cta-btn">Agende uma reunião</button>
+    </div>
+    <div class="logo-bar">
+      <span class="brand" style="color:white;">Conexxao</span>
+      <span class="social">⊞ ⊕ acompanhe nossas redes</span>
+    </div>
+  </div>
+
+</div><!-- end .grid -->
+
+<!-- LEGEND -->
+<div class="legend">
+  <h3>Legenda dos Pilares</h3>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--orange);"></div>
+      <div class="legend-txt"><strong>Sonho & Realização</strong>Entregas, depoimentos, tours e chaves</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--mist);"></div>
+      <div class="legend-txt"><strong>Educação Financeira</strong>MCMV, leilão, como financiar</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--mid);"></div>
+      <div class="legend-txt"><strong>Autoridade & Bastidores</strong>Obras, processo, antes/depois</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:rgba(255,255,255,0.3);"></div>
+      <div class="legend-txt"><strong>Conexão & Confiança</strong>Propósito, fé, Gilson no dia a dia</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
